@@ -117,6 +117,16 @@ tool the project calls), do not write a task for it here:
   for, and an acceptance criterion this repository can check once the change
   is in.
 
+## Implementation only
+
+A task list implements and tests the spec in its repository, against stubs
+where the spec's dependencies are external. A check against a deployed
+service, another environment or production data (a live smoke test, a staging
+run) is not a task, even when the spec describes how to make it: it depends
+on deployments the list cannot control or wait for. Leave it out, and say in
+the header that it is outside the list. The last task marks the spec
+implemented once its own checks pass.
+
 ## Human review stops
 
 When a task stops the list for the operator to review something on an
@@ -194,6 +204,13 @@ does not run on a commit), `Makefile` targets, `package.json` scripts,
 `pyproject.toml`, and any verification script under `bin/`, `scripts/` or
 `tools/` - a whole-tree audit or duplication check especially, since that is
 the kind of check that gets run once and ignored when it is not part of "done".
+
+Before a task defers a check to an operator ("run the database tests in the
+test environment"), run that check once where the list will run. A probe that
+hangs or fails is a cause to find - a missing reuse flag, a stale test
+database, an unset path - not proof that the machine cannot run it. Defer only
+what truly needs something absent there (a deployed service, a pod, another
+machine), and say what that is.
 
 Name each command literally, so the task can be verified without inferring
 anything:

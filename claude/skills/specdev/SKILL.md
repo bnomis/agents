@@ -205,6 +205,16 @@ After writing or editing a spec, verify:
 - [ ] All module paths referenced in the spec correspond to actual (or clearly proposed) paths in the codebase
 - [ ] Cross-references to other specs use relative markdown links and resolve correctly
 
+## New versions
+
+A new version of a spec is self-contained too: it describes everything the
+component does now, as if no earlier version existed. Never write "unchanged
+from 1.2", "as in 1.2" or "was 120", and never leave a part out because an
+earlier version covered it: the implementer reads only the current text.
+History goes in one short paragraph under the header (which versions
+existed, their dates, and what the new one changes), and decisions are listed
+with their dates as they stand now, not as replacements of earlier ones.
+
 ## Version control
 
 Before making any changes to a spec file:

@@ -35,6 +35,12 @@ pre-commit --hook-type pre-push`.
 Use feature branches (`feat/short-description`) unless told to use worktrees.
 Rebase onto main before opening a PR.
 
+Create the branch before the first edit, not at commit time, in every
+repository the work touches: a sibling repository changed in passing (a
+config, a chart, a script) gets its own branch too. Check with
+`git status -sb` before editing; if it shows the default or a release
+branch, run `git switch -c <branch>` first.
+
 ## Commits
 
 ### Format
@@ -129,3 +135,13 @@ submodule pointer moved, a file regenerated, a step from a guide the session
 wrote - is part of the work, not their own unrelated change. Ask once whether
 to include it in the commit or push being made, rather than leaving it out
 without a word.
+
+A commit is not free for the files it leaves out. pre-commit stashes every
+unstaged change, checks out the index's version of each file, and writes the
+changes back afterwards, so every unstaged file is rewritten. Where the agent's
+git sees changes the user's does not (line endings under a different
+`core.autocrlf`, a checkout shared between two machines), the rewrite and the
+index the agent's git writes make the user's git rehash those files and show
+them as modified. Before committing in such a checkout, run `git status` with
+the user's settings, as far as they can be known; if it shows files the user's
+git does not, ask before committing there rather than after.
