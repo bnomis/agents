@@ -51,6 +51,24 @@ merge, edit and delete while a session runs.
 - Unless the search was exhaustive, say "I did not find X" and how you
   looked, not "X does not exist".
 
+## Whether data is still usable
+
+"Do these files need remaking?" or "is this ready to run?" asks whether the
+thing that reads the data will accept it, not whether the thing that made it
+would make it the same way again.
+
+- Check from the consumer's side, at the version that will run: load the file
+  with the reading tool's own loader, or run the real pipeline on a few real
+  records. A producer that reproduces its old output byte for byte proves
+  only that the producer is unchanged; the reader may have moved on.
+- Before handing over a long run as ready, run every stage it will run on a
+  small real sample, not only the configs through their validators and the
+  scripts through their usage checks. A format or permission fault then shows
+  in minutes, not at the start of the operator's run.
+- When only part was checked, say which part ("the separator reproduces the
+  files; I have not loaded them with the current tools") rather than a
+  bare yes or no.
+
 ## Impact on another project
 
 A command the user runs in one repository (a review, a ship, a clean-up)
