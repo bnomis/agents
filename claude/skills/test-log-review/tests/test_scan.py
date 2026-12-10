@@ -39,6 +39,16 @@ ERROR src/tests/test_d.py::test_setup - RuntimeError
 ================= 1 failed, 5 passed, 1 error in 1.00s ==================
 """
 
+TWO_SESSIONS = """\
+============================= test session starts ==============================
+src/tests/test_cpu.py::test_a FAILED
+src/tests/test_cpu.py::test_b PASSED
+=========== 2 failed, 455 passed, 3 skipped, 245 deselected in 61.00s ===========
+============================= test session starts ==============================
+src/tests/test_gpu.py::test_c PASSED
+============================== 9 passed in 12.00s ==============================
+"""
+
 NO_TESTS = """\
 collecting ... collected 0 items
 
@@ -87,6 +97,23 @@ def test_failures_and_errors_are_reported(tmp_path):
     assert report.counts['error'] == 1
     assert report.failures == ['FAILED src/tests/test_c.py::test_broken', 'ERROR src/tests/test_d.py::test_setup']
     assert report.needs_investigation
+
+
+def test_every_session_of_a_multi_session_log_is_counted(tmp_path, capsys):
+    create_repo(tmp_path, 'epsilon', {'pytest-2026-01-01@10.00.00.log': TWO_SESSIONS})
+    [report] = scan.scan(tmp_path, 'pytest*.log', 1)
+    assert report.summaries == [
+        '2 failed, 455 passed, 3 skipped, 245 deselected in 61.00s',
+        '9 passed in 12.00s',
+    ]
+    assert report.counts == {'failed': 2, 'passed': 464, 'skipped': 3, 'deselected': 245}
+    assert report.failures == []
+    assert report.needs_investigation
+    scan.print_text([report])
+    out = capsys.readouterr().out
+    assert 'INVESTIGATE' in out
+    assert '2 failed, 455 passed' in out
+    assert '9 passed in 12.00s' in out
 
 
 def test_only_the_newest_log_of_each_kind_is_read(tmp_path):

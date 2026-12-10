@@ -263,8 +263,9 @@ every repository at and below the root, and turns its failures and warnings
 into reviewed, filed work.
 
 - **Runs:** `python3 ~/.claude/skills/test-log-review/scan.py <root>`, which
-  prints each log's summary line, its `FAILED` and `ERROR` lines and its
-  warnings grouped by message, counting from pytest's own summary line. Then
+  prints each log's summary lines (one per pytest session in the log), its
+  `FAILED` and `ERROR` lines and its warnings grouped by message, counting
+  from pytest's own summary lines summed across sessions. Then
   read-only subagents trace each warning to its source: one for third-party
   warnings shared across repositories, one per repository or group for the
   rest.

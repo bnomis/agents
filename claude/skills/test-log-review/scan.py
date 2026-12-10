@@ -1,11 +1,13 @@
 """Scan the newest pytest log of each kind in every repository below a root.
 
-Prints, per log: the final summary line, its counts, and the warnings in the
-log's "warnings summary" grouped by category and message, each with the number
-of places (source lines) pytest lists it under; how often each fired is in the
-summary line's total and the section's test lists. Counts come from
-pytest's own summary line, never from a grep for "failed", which matches log
-lines that passing tests print.
+Prints, per log: every session's summary line, their counts summed, and the
+warnings in the log's "warnings summary" grouped by category and message, each
+with the number of places (source lines) pytest lists it under; how often each
+fired is in the summary lines' totals and the section's test lists. Counts come
+from pytest's own summary lines, never from a grep for "failed", which matches
+log lines that passing tests print. A log that holds several pytest sessions
+(one run after another into one file) has one summary line per session, and a
+failure in any of them marks the log for investigation.
 
 Usage:
     python3 scan.py <root> [--glob 'pytest*.log'] [--depth N] [--json]
@@ -32,7 +34,7 @@ class LogReport:
     repository: str
     path: str
     kind: str
-    summary: str
+    summaries: list[str]
     counts: dict[str, int]
     no_tests: bool
     failures: list[str]
@@ -68,16 +70,19 @@ def newest_per_kind(repository: pathlib.Path, pattern: str) -> list[pathlib.Path
 
 def read_log(repository: pathlib.Path, path: pathlib.Path) -> LogReport:
     lines = path.read_text(errors='replace').splitlines()
-    summary, counts, no_tests = '', {}, False
+    summaries: list[str] = []
+    counts: collections.Counter[str] = collections.Counter()
+    no_tests = False
     for line in lines:
         if NO_TESTS.match(line):
             no_tests = True
         m = SUMMARY.match(line)
         if m:
-            summary = m.group('body')
-    for m in COUNT.finditer(summary):
-        what = m.group('what').rstrip('s') if m.group('what') != 'xpassed' else 'xpassed'
-        counts[what] = int(m.group('n'))
+            summaries.append(m.group('body'))
+    for summary in summaries:
+        for m in COUNT.finditer(summary):
+            what = m.group('what').rstrip('s') if m.group('what') != 'xpassed' else 'xpassed'
+            counts[what] += int(m.group('n'))
     failures = [f'{m.group("kind")} {m.group("test")}' for line in lines if (m := FAILURE_LINE.match(line))]
     warnings = collections.Counter()
     in_section = False
@@ -95,8 +100,8 @@ def read_log(repository: pathlib.Path, path: pathlib.Path) -> LogReport:
         repository=repository.name,
         path=str(path),
         kind=log_kind(path.name),
-        summary=summary,
-        counts=counts,
+        summaries=summaries,
+        counts=dict(counts),
         no_tests=no_tests,
         failures=failures,
         warnings=[(n, w) for w, n in warnings.most_common()],
@@ -111,7 +116,8 @@ def print_text(reports: list[LogReport]) -> None:
     for r in reports:
         state = 'INVESTIGATE' if r.needs_investigation else ('NO TESTS' if r.no_tests else 'clean')
         print(f'== {r.repository} | {pathlib.Path(r.path).name} | {state}')
-        print(f'   summary: {r.summary or "(none)"}')
+        for summary in r.summaries or ['(none)']:
+            print(f'   summary: {summary}')
         for f in r.failures:
             print(f'   {f}')
         for n, w in r.warnings:

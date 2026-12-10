@@ -64,6 +64,11 @@ are read separately), it prints pytest's summary line, every `FAILED` and
 log is marked `INVESTIGATE`, `clean` or `NO TESTS`. Keep the output in the
 scratchpad.
 
+- A log that holds several pytest sessions (a make target that runs one
+  session after another into one file) has a summary line per session: the
+  scan prints each (`summaries` in `--json`), sums their counts, and marks the
+  log `INVESTIGATE` when any session failed, even one that printed no
+  `FAILED` lines.
 - Counts come from pytest's summary line. A grep for "failed" matches log
   lines that passing tests print (a retry message, a test id containing the
   word), so never report a failure from one.
