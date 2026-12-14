@@ -44,3 +44,12 @@ effects. When fixing a stale value, search the docs for every copy of it
 and update each one in the same change. A stale example you have found
 is fixed, not reported as "left unchanged": a report that names it
 without fixing it leaves the user to ask why.
+
+Rewriting the section about the changed interface is not enough: other
+passages describe the old behaviour too - a prerequisite, a "how it is
+served" note, a timing, a sibling spec's background. Before the change is
+done, search every user doc and spec in the repository for the old
+behaviour's words (the removed option, the old command form, the component
+that no longer does the job), not only its name, and update each hit or
+say why it stays (a dated record). A task list's documentation task names
+that search as a subtask, so it is run, not remembered.
