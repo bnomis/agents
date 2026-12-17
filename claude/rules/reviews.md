@@ -79,7 +79,9 @@ without asking.
 
 Where possible, also publish the review as an interactive web page (an
 Artifact), and read the user's answers back from it. Copy the answers into the
-document's Answers section.
+document's Answers section. In the same edit, change the document's
+`**Status:**` line to `answered <date>`: a Status line left at "awaiting
+answers" tells the next reader that the review is still open.
 
 - **Each decision stands on the page**: its background, what it affects, why
   the recommended option is recommended, and each option's consequence, as
