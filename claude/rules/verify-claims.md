@@ -80,6 +80,11 @@ asked about the other project, never as a reason to widen a command's scope.
   describing the impact.
 - Never present "could matter, unchecked" as a conclusion: check it, or say
   it is the next step and do it.
+- Never write "I haven't checked" about something a command could settle. A
+  report that names a follow-up in another repository runs the check first (is
+  it filed there, is it done, does the code still behave so) and states what it
+  found, with the time. This read is not a widening of the command's scope;
+  changing that repository would be. What is not worth checking is left out.
 - That holds for a finding a subagent reports outside its brief: check it
   before relaying it, then file it or drop it. Passing it on marked "not
   checked" leaves the check to the user.

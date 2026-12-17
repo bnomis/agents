@@ -13,6 +13,11 @@ holding its own repository - unless the user names it. Where an item waits on
 another repository (a library release, a fix filed there), state the
 prerequisite as the item records it; do not check it there.
 
+A report may still name a follow-up that belongs elsewhere, such as one a
+finished spec lists as out of scope. Then look in that repository, read only,
+and say whether it is filed, done or still open; otherwise leave it out. Never
+report it as not checked.
+
 ## The two files
 
 - **`TODO.md` holds open work only.** Everything in it is outstanding, so its
