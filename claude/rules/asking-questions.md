@@ -31,6 +31,14 @@ message.
   reporting it. If X waits on the user, ask for it instead of announcing it.
   Ending a turn on "I'll do X" leaves the user to notice that X never ran and
   ask for it.
+- **Offer the next step; never hand it over as a command.** When the next step
+  is something the agent can do - file an item, merge, push, clean up, start a
+  skill, in this repository or another - offer to do it, as a question with
+  options. "Run `/some-skill` in that repository to file it" gives the user
+  work the agent could do after one click. Leaving the repository a command
+  was run in needs the user's yes, which is a reason to ask, not to pass the
+  task back. Tell the user to run something only when the agent cannot (a
+  login, a command only the user may start), and say why.
 - **Say why a prerequisite is needed.** When work needs something from the
   user - a credential, a login, a network connection, an installed tool, a
   file - say in the same sentence what the work uses it for, and why nothing
