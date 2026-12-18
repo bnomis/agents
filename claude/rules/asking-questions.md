@@ -58,6 +58,12 @@ prose describing what could be done.
   ("Open X", "Click Y", "Paste this").
 - Name where each action happens: the site and the page, the app, the
   terminal and the directory.
+- A command run somewhere the agent cannot see - in a container, a pod, on
+  another machine - names its script by an absolute path the agent has read
+  there: a path in a log line or traceback from that place, or the image's
+  own build file. Never a path relative to a working directory nobody
+  checked, and never a guess followed by "if it is not found, try ...": the
+  first command fails and costs the user a round trip.
 - Put anything to type or paste in a code block.
 - Say what the user should see when a step works, and what to do if it does
   not.
