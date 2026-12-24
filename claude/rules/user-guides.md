@@ -6,9 +6,20 @@ choices. They are not architecture docs or contributor docs.
 
 ## Location
 
-User guides live in the project's docs directory (typically `README.md`
-for small projects, `docs/` for larger ones). Update the existing file
-rather than creating a new one.
+User guides live in the project's `docs/` directory, one file per command
+or script, named after it (`docs/<command>.md`), and listed in
+`docs/index.md`. `README.md` links to `docs/index.md`, and gives each
+command one line pointing at its guide rather than repeating it. Update
+the existing guide rather than creating a second one for the same command.
+
+## Every user-facing command or script gets a guide
+
+A command or script a person runs - a CLI, a `bin/` script, its wrapper -
+is not done until its guide exists in `docs/`. Write the guide in the same
+change that creates the command: how to run it (the environment it needs
+and the command line), every option with its default, what it writes and
+where, and what to do when it fails. A task list that adds such a command
+names the guide as a subtask of the same task.
 
 ## What to include
 
