@@ -41,6 +41,19 @@ config, a chart, a script) gets its own branch too. Check with
 `git status -sb` before editing; if it shows the default or a release
 branch, run `git switch -c <branch>` first.
 
+Check again in the same command as every commit and push, not only before
+the first edit: between turns the user may merge the PR, switch the checkout
+to the default branch and pull, and a bare `git commit` then `git push` lands
+the next change on that branch unreviewed. Make the commit command fail on a
+default or release branch:
+
+```shell
+case "$(git branch --show-current)" in main|master|release-*) echo "on $(git branch --show-current): stop"; exit 1;; esac
+```
+
+Before adding to an existing PR's branch, check the PR is still open
+(`gh pr view <n> --json state`); a merged PR's follow-up gets a new branch.
+
 ## Commits
 
 ### Format
