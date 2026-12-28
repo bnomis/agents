@@ -13,7 +13,7 @@ git clone git@github.com:bnomis/agents.git ~/src/agents
 The installer links the contents of `claude/` into `~/.claude/`, so the rules load in every Claude
 Code session and each skill becomes a slash command in every project. It also sets
 `claude/statusline.py` as the status line unless one is already set; see
-[Command line and hooks](reference/cli.md).
+[`bin/install-claude.sh`](install-claude.md).
 
 The auditme checker, its pre-commit hooks, the Stop hook and `/auditme-project-setup` are in the auditor
 repository (`bnomis/auditor`, <https://bnomis.github.io/auditor/>).
@@ -24,13 +24,14 @@ repository (`bnomis/auditor`, <https://bnomis.github.io/auditor/>).
 |---|---|
 | `claude/rules/` | Rules loaded into every session: git, Python, reviews, security and the rest. See [Rules](reference/rules.md). |
 | `claude/skills/` | Slash commands for specs, task lists, the `TODO.md` workflow, shipping and cleanup. See [Skills](reference/skills.md). |
-| `claude/statusline.py` | The Claude Code status line. |
-| `bin/` | The installer. See [Command line and hooks](reference/cli.md). |
+| `claude/statusline.py` | The Claude Code status line. See [Command line and hooks](reference/cli.md). |
+| `bin/` | The installer. See [`bin/install-claude.sh`](install-claude.md). |
 
 ## Where to start
 
-1. Read [How it works](concepts.md) for the moving parts and why each is where it is.
-2. Look things up in the reference: [Skills](reference/skills.md), [Rules](reference/rules.md) and
+1. Install with [`bin/install-claude.sh`](install-claude.md).
+2. Read [How it works](concepts.md) for the moving parts and why each is where it is.
+3. Look things up in the reference: [Skills](reference/skills.md), [Rules](reference/rules.md) and
    [Command line and hooks](reference/cli.md).
 
 ## Why

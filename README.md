@@ -1,9 +1,12 @@
 # agents
 
-Shared rules and skills for Claude Code, and the status line.
+Shared rules and skills for Claude Code, and the status line. The user guides
+start at [`docs/index.md`](docs/index.md).
 
-`bin/install-claude.sh` links `claude/` into `~/.claude/`, with the shared
-installer `install-in-claude`. The auditme checker, its pre-commit hooks, the
+- `bin/install-claude.sh` links `claude/` into `~/.claude/`: see
+  [`docs/install-claude.md`](docs/install-claude.md).
+
+The auditme checker, its pre-commit hooks, the
 `no-project-names` hook, the Stop hook and `/auditme-project-setup` are in the
 auditor repository (`bnomis/auditor`, <https://bnomis.github.io/auditor/>).
 

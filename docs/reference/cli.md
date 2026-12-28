@@ -1,63 +1,12 @@
 # Command line and hooks
 
-Reference for the scripts in this repository and the hooks it runs. The
+Reference for the status line and the hooks this repository runs. The
 auditme checker, the `no-project-names` check, their hooks and the Stop hook
 are documented in the auditor repository (`bnomis/auditor`, <https://bnomis.github.io/auditor/reference/cli/>).
 
 ## `bin/install-claude.sh`
 
-```text
-bin/install-claude.sh [--dry-run] [any other install-in-claude option]
-```
-
-Links the contents of `claude/` into `~/.claude/`, and sets the status line,
-by running the shared installer
-[install-in-claude](https://github.com/bnomis/install-in-claude) at the commit
-pinned in the script's `INSTALL_IN_CLAUDE_REV`:
-
-```shell
-uvx --from "git+ssh://git@github.com/bnomis/install-in-claude.git@$INSTALL_IN_CLAUDE_REV" \
-    install-in-claude --source "$REPO/claude" \
-    --set-if-absent 'statusLine={"command":"~/.claude/statusline.py","type":"command"}'
-```
-
-Its own arguments pass through: `bin/install-claude.sh --dry-run` prints what
-would change and changes nothing. It needs `uv`, and SSH access to
-`bnomis/install-in-claude` for the first run of a pinned commit; `uvx` caches
-it after that.
-
-What the installer does, in short (its README has the detail):
-
-- Checks every option and reads `~/.claude/settings.json` first; a settings
-  file that is not a valid JSON object stops it, exit `1`, before anything is
-  linked or written.
-- For each top-level entry of `claude/` (dotfiles skipped): a file
-  (`CLAUDE.md`, `statusline.py`) becomes a symlink in `~/.claude/`; a
-  directory (`rules/`, `skills/`) becomes a real directory in `~/.claude/`
-  whose entries are symlinks, so `~/.claude/skills/shipit` links to
-  `claude/skills/shipit/`. Links are relative. An existing symlink is replaced;
-  an existing file is renamed with a `.orig` suffix (numbered when that name
-  is taken).
-- Prints any dangling symlinks in `~/.claude/` and its immediate
-  subdirectories, with a quoted `rm` command to remove them. It does not
-  remove them.
-- Sets `statusLine` to `{"type": "command", "command": "~/.claude/statusline.py"}`
-  in `~/.claude/settings.json`, unless a `statusLine` is already set, in which
-  case it is left as it is. Every other key is kept; the first original is
-  copied to `settings.json.orig`; the file is written atomically and keeps its
-  mode.
-
-| Exit | Meaning |
-|---|---|
-| `0` | Installed, or nothing to do |
-| `1` | `settings.json` is not valid JSON or not a JSON object; nothing changed |
-| `2` | A bad argument; nothing changed |
-
-Environment: `HOME`.
-
-To upgrade the installer, set `INSTALL_IN_CLAUDE_REV` to a newer commit
-(`git ls-remote git@github.com:bnomis/install-in-claude.git refs/heads/main`,
-first field) and run `bin/install-claude.sh --dry-run` to see what it changes.
+The installer has its own guide: [`bin/install-claude.sh`](../install-claude.md).
 
 ## `claude/statusline.py`
 

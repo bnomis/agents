@@ -47,6 +47,7 @@ plugins:
   - search
 nav:
   - Home: index.md
+  - Install: install-claude.md
   - How it works: concepts.md
   - Reference:
       - Skills: reference/skills.md
