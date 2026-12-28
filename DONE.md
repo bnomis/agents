@@ -187,3 +187,25 @@ in passing whether `claude/statusline.py` counts as a command a person runs
 `docs/statusline.md` too. Small, no spec.
 
 Done: 2026-12-28 - branch `feat/python-code-layout`: the installer's guide moved to `docs/install-claude.md` (listed in `docs/index.md` and the `mkdocs.yml` nav), `docs/reference/cli.md` keeps the status line and hooks with a pointer to it, and `README.md` links `docs/index.md` and the guide. `claude/statusline.py` keeps its section in `docs/reference/cli.md`: Claude Code runs it, not a person.
+
+## Ruff ignores E501, so the code-layout rule's hard line limit is not enforced here
+
+Found on 2026-12-28 during a `/todo-review`, checking this repository against
+`claude/rules/python/code-layout.md` as added in `a142c44` (2026-12-28, "add a
+Python code layout rule"). That rule's Line length section says the
+formatter's `line-length` is the target and E501, enabled, with
+`lint.pycodestyle.max-line-length` set to the hard limit, enforces the limit;
+`claude/rules/git-conventions.md` says a rule a tool can check is enforced in
+the hooks. Here `pyproject.toml` sets `[tool.ruff] line-length = 160` and
+lists `"E501"` in `[tool.ruff.lint] ignore`, with no `pycodestyle` section, so
+no line length is checked on commit. Measured on 2026-12-28: `ruff check
+--select E501` with a 160 limit passes on `bin`, `claude` and `tests`; `ruff
+format --check --line-length 120` would reformat 8 files and leave 41.
+
+Fix direction: drop `"E501"` (and its comment line) from `ignore` in
+`pyproject.toml` and add `[tool.ruff.lint.pycodestyle] max-line-length`. The
+rule lets a project keep its own values, so keep 160 as both target and limit
+unless the operator wants the rule's usual 120/160 pair, which reformats the
+files above in a separate `style` commit. Small, no spec.
+
+Done: 2026-12-28 - branch `fix/enable-e501`: `pyproject.toml` no longer ignores E501 and sets `[tool.ruff.lint.pycodestyle] max-line-length = 160`, equal to the formatter's `line-length`; a planted 166-character line now fails `ruff check` (it passed before), and the tree passes.

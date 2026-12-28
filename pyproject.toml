@@ -33,14 +33,18 @@ select = [
     # "UP",
 ]
 # ignore
-# E501 (line length violations)
 # E722 Do not use bare `except`
 # ICN001 import numpy, pandas ok
 # SIM108 Use ternary operator
 # SIM102 collapsible-if
 # S110 try/except/pass
 # S311 random
-ignore = ["E501", "E722", 'ICN001', 'SIM108', 'SIM102', 'S110', 'S311']
+ignore = ["E722", 'ICN001', 'SIM108', 'SIM102', 'S110', 'S311']
+
+[tool.ruff.lint.pycodestyle]
+# The hard limit E501 enforces; it equals the formatter's target width above,
+# so no line may run past what the formatter would produce.
+max-line-length = 160
 
 [tool.ruff.lint.per-file-ignores]
 # S101 assert: pytest reports failures through bare asserts.
