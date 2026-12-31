@@ -65,6 +65,12 @@ would make it the same way again.
   small real sample, not only the configs through their validators and the
   scripts through their usage checks. A format or permission fault then shows
   in minutes, not at the start of the operator's run.
+- "Already installed", "already cached", "already downloaded" - of a model,
+  an index, a dataset or a tool - is a claim about what the consumer can
+  load, so it comes from loading it the way the consumer will, offline,
+  before it goes into a spec or a hand-over. A folder, a snapshot or a
+  package directory that exists proves nothing: another project may have
+  fetched only the part it needs (a model's tokenizer without its weights).
 - When only part was checked, say which part ("the separator reproduces the
   files; I have not loaded them with the current tools") rather than a
   bare yes or no.
