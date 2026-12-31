@@ -64,6 +64,12 @@ without asking.
   setting's name, and put the reason it was chosen, with its date, in the
   background. Where a measurement tool and gold data exist, measure; a
   handful of probe examples is not a basis for a recommendation.
+- **Search sibling projects before proposing a measurement.** When a setting
+  belongs to a shared tool (a worker count, a batch size, a memory limit),
+  the projects beside this one that run the same tool have often measured it
+  on the same hardware already. Search their configs, specs and records for
+  the setting's name before proposing a probe run, and propose one only for
+  what none of them has measured.
 - **Only call something a decision when the user has something to choose.**
   A choice already made is reported as one ("I chose X because Y; it is
   reversible"), not presented as a decision.
